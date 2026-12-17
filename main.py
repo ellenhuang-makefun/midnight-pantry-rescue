@@ -1,0 +1,22 @@
+import os
+lines = []
+lines.append("Sardine-Bean Lemon Toast (serves 1, 7 min)")
+lines.append("90g canned sardines in oil, drained, oil reserved")
+lines.append("120g canned white beans, rinsed and drained")
+lines.append("2 thick bread slices (90g total)")
+lines.append("1 tbsp lemon juice, 1 tsp red-wine vinegar")
+lines.append("1/2 tsp chili flakes, 1/4 tsp fine salt, black pepper")
+lines.append("1 small garlic clove, halved; 2 tbsp parsley/spring onion")
+lines.append("")
+lines.append("1. Toast bread deep golden, about 3 min. Rub hot surface with cut garlic.")
+lines.append("2. In a bowl, mash half the beans with a fork to a coarse paste. Fold in whole beans, lemon, vinegar, chili, salt and pepper.")
+lines.append("3. Flake sardines into large pieces over the beans. Fold once only, so they stay meaty, not mushy.")
+lines.append("4. Spoon onto toast, top with parsley and 1 tsp reserved sardine oil per slice. Eat at once, crunch against cool lemony topping.")
+lines.append("")
+lines.append("Pro tip: reserved oil is seasoned; adding it after toasting flavours without soggy bread. No sardines? Use 90g canned mackerel, same method.")
+text = "\n".join(lines)
+out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out, exist_ok=True)
+with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
+    f.write(text)
+print(text)
